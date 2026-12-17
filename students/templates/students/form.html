@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Information</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 2rem auto; }
+        .error { color: #b00020; background: #fdecea; padding: 8px; margin-bottom: 1rem; }
+        p { margin-bottom: 1rem; }
+    </style>
+</head>
+<body>
+    <h1>Student Information</h1>
+
+    {% if form.errors %}
+        <div class="error">
+            <strong>Please fix the following:</strong>
+            <ul>
+                {% for field in form %}
+                    {% for error in field.errors %}<li>{{ error }}</li>{% endfor %}
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>
